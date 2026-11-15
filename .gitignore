@@ -22,6 +22,8 @@ Thumbs.db
 docker/*.deb
 *.zip
 *.tar.gz
+*.deb
+*.tar.xz
 
 # Environment files
 .env
