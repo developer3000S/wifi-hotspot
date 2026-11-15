@@ -351,7 +351,7 @@ address=/uam/$HOTSPOT_IP
 address=/#/$HOTSPOT_IP
 
 # DHCP Range
-dhcp-range=$WIFI_INTERFACE,$HOTSPOT_NETWORK.10,$HOTSPOT_NETWORK.250,12h
+dhcp-range=$WIFI_INTERFACE,${HOTSPOT_NETWORK%.*}.10,${HOTSPOT_NETWORK%.*}.250,12h
 dhcp-option=$WIFI_INTERFACE,3,$HOTSPOT_IP
 dhcp-option=$WIFI_INTERFACE,6,$HOTSPOT_IP
 
@@ -514,7 +514,6 @@ server {
         fastcgi_param SCRIPT_FILENAME \$document_root\$fastcgi_script_name;
     }
 }
-EOF
 EOF
 
 # Enable site
