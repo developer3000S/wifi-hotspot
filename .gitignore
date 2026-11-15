@@ -26,6 +26,8 @@ docker/*.deb
 *.tar.xz
 dist
 dist/
+coova-chilli
+coova-chilli/
 
 # Environment files
 .env
