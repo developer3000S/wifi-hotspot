@@ -24,6 +24,8 @@ docker/*.deb
 *.tar.gz
 *.deb
 *.tar.xz
+dist
+dist/
 
 # Environment files
 .env
