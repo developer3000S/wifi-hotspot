@@ -518,7 +518,6 @@ EOF
 
 # Enable site
 ln -sf /etc/nginx/sites-available/hotspot /etc/nginx/sites-enabled/
-ln -sf /etc/nginx/sites-enabled/hotspot /etc/nginx/sites-enabled/hotspot 2>/dev/null || true
 
 # Remove default site if exists
 rm -f /etc/nginx/sites-enabled/default 2>/dev/null || true
