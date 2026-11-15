@@ -346,9 +346,11 @@ server=8.8.4.4
 # Domain to redirect to hotspot
 address=/hotspot.example.com/$HOTSPOT_IP
 address=/uam/$HOTSPOT_IP
-# Captive portal: resolve all other names to the hotspot gateway so clients
-# are always redirected to the login page until authorised
-address=/#/$HOTSPOT_IP
+# Captive portal: resolve portal domains to the hotspot gateway so clients
+# reach the login page until authorised. Other names resolve normally after
+# CoovaChilli authorises the client (pass state).
+address=/hotspot.example.com/$HOTSPOT_IP
+address=/uam/$HOTSPOT_IP
 
 # DHCP Range
 dhcp-range=$WIFI_INTERFACE,${HOTSPOT_NETWORK%.*}.10,${HOTSPOT_NETWORK%.*}.250,12h
@@ -454,7 +456,7 @@ $socket = $sockets[0] ?? '/var/run/chilli.wlan0.sock';
 $username = escapeshellarg($username_raw);
 $password = escapeshellarg($password_raw);
 $ip = escapeshellarg($client_ip);
-$cmd = "sudo /usr/sbin/chilli_query -s $socket authorize $ip username $username password $password";
+$cmd = "sudo /usr/sbin/chilli_query -s $socket authorize ip $ip username $username password $password";
 exec($cmd . " 2>&1", $output, $returncode);
 $output_str = implode("\n", $output);
 if ($returncode === 0) {
