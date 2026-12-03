@@ -24,6 +24,9 @@ docker/*.deb
 *.tar.gz
 *.deb
 *.tar.xz
+*.tar.*
+linux-*/
+linux-*.tar.*
 dist
 dist/
 coova-chilli

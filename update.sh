@@ -24,9 +24,27 @@ echo "--- Начинаю обновление GitHub ---"
 echo "[1/3] Добавление файлов..."
 git add .
 
+# Проверка лимита GitHub (100 МБ) среди отслеживаемых файлов
+MAX_SIZE=$((100 * 1024 * 1024))
+LARGE_FILES="$(git ls-files -z | while IFS= read -r -d '' file; do
+    [ -f "$file" ] || continue
+    size=$(stat -c%s "$file" 2>/dev/null || echo 0)
+    if [ "$size" -ge "$MAX_SIZE" ]; then
+        printf '%s MB\t%s\n' "$((size / 1024 / 1024))" "$file"
+    fi
+done)"
+if [ -n "$LARGE_FILES" ]; then
+    echo "Ошибка: следующие файлы превышают лимит GitHub 100 МБ:"
+    echo "$LARGE_FILES"
+    echo "Удалите их из индекса: git rm --cached \"<файл>\""
+    exit 1
+fi
+
 # 2. Создание коммита
 echo "[2/3] Создание коммита: '$COMMIT_MSG'..."
-git commit -m "$COMMIT_MSG"
+if ! git commit -m "$COMMIT_MSG"; then
+    echo "Нет изменений для коммита — продолжаю отправку."
+fi
 
 # 3. Пуш в основную ветку (main)
 echo "[3/3] Отправка данных на GitHub (ветка main)..."
